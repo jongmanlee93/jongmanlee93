@@ -12,7 +12,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';font-size:17px;line-height:1.6}
 a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(43,76,126,.35);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
-a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .page{max-width:760px;margin:0 auto;padding:96px 24px 56px}
 
 h1{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
@@ -21,8 +21,6 @@ h1{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0
 .links li[hidden]{display:none}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
 .photo{flex:none;width:132px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#eceeef}
-.print-btn{font:inherit;color:var(--link);background:none;border:1px solid rgba(43,76,126,.35);border-radius:4px;padding:1px 10px;cursor:pointer}
-.print-btn:hover{border-color:var(--link)}
 
 section{display:grid;grid-template-columns:160px 1fr;gap:24px;margin-top:64px}
 h2{font-size:17px;font-weight:500;margin:0}
@@ -56,7 +54,6 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
   .photo{width:26mm;border-radius:0}
   .sub{font-size:11pt;margin-top:2pt}
   .links{margin-top:8pt;gap:2pt 16pt;font-size:9pt}
-  .print-btn{display:none}
   a{color:inherit;text-decoration:none}
   .url{display:inline;color:var(--grey)}
   .links .url::before{content:' '}
@@ -79,7 +76,6 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 <li data-profile="linkedin" hidden><a>LinkedIn</a><span class="url"></span></li>
 <li data-profile="other" hidden><a></a><span class="url"></span></li>
 <li data-profile="email" hidden><a>Email</a><span class="url"></span></li>
-<li><button class="print-btn" type="button" onclick="window.print()">Print CV</button></li>
 </ul>
 </div>
 <!-- Profile photo: save it as photo.jpg next to this file (portrait, about 3:4). Hidden until the file exists. -->

@@ -3,7 +3,7 @@
 Personal website — background, publications, and projects.
 
 The site is a single static page (`index.html`) with no build step.
-Printing it (or the **Print CV** button) produces a one-page A4 CV with links spelled out.
+Printing it (Ctrl+P / Cmd+P) produces a one-page A4 CV with links spelled out.
 
 ## Editing
 
