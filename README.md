@@ -3,13 +3,14 @@
 Personal website — background, publications, and projects.
 
 The site is a single static page (`index.html`) with no build step.
+Printing it (or the **Print CV** button) produces a one-page A4 CV with links spelled out.
 
 ## Editing
 
 - **Profile links**: edit the `profileLinks` object near the bottom of `index.html`
   (Google Scholar, LinkedIn, email, and one extra link). Blank values are hidden.
-- **Sections**: replace the placeholder text in the Background, Publications, and
-  Projects sections. A publication entry format is in an HTML comment there.
+- **Sections**: Education, Experience, Projects and Publications each have an entry
+  format in an HTML comment. Keep the total short enough to print on one page.
 
 ## Publishing with GitHub Pages
 

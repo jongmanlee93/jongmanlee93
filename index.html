@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Jongman Lee, Ph.D. in Architecture.">
+<meta name="description" content="Jongman Lee, Ph.D. in Architecture. CV, publications and projects.">
 <title>Jongman Lee</title>
 <style>
 :root{--paper:#fcfcfb;--ink:#222;--grey:#6c7075;--faint:#8e9297;--link:#2b4c7e}
@@ -12,32 +12,54 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';font-size:17px;line-height:1.6}
 a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(43,76,126,.35);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
-a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .page{max-width:760px;margin:0 auto;padding:96px 24px 56px}
 
 h1{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
 .sub{margin:4px 0 0;color:var(--grey);font-size:19px}
-.links{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px}
+.links{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
 .links li[hidden]{display:none}
+.print-btn{font:inherit;color:var(--link);background:none;border:1px solid rgba(43,76,126,.35);border-radius:4px;padding:1px 10px;cursor:pointer}
+.print-btn:hover{border-color:var(--link)}
 
-section{display:grid;grid-template-columns:160px 1fr;gap:24px;margin-top:72px}
+section{display:grid;grid-template-columns:160px 1fr;gap:24px;margin-top:64px}
 h2{font-size:17px;font-weight:500;margin:0}
 .body{max-width:64ch}
 .body p{margin:0}
-dl{margin:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px 16px}
-dt{color:var(--faint)}
-dd{margin:0}
+.entry+.entry{margin-top:18px}
+.entry h3{font-size:inherit;font-weight:500;margin:0}
+.entry h3 a{font-weight:500}
+.meta{color:var(--grey)}
 .note{color:var(--grey)}
+.url{display:none}
 
-footer{margin-top:112px;font-size:14px;color:var(--faint)}
+footer{margin-top:104px;font-size:14px;color:var(--faint)}
 
 @media(max-width:600px){
   .page{padding:56px 20px 40px}
   h1{font-size:30px}
-  section{grid-template-columns:1fr;gap:10px;margin-top:52px}
+  section{grid-template-columns:1fr;gap:8px;margin-top:48px}
   footer{margin-top:80px}
 }
-@media print{body{background:#fff}.page{padding:0}}
+
+/* Printed, the page is a one-page A4 CV: links are spelled out so they work on paper. */
+@page{size:A4;margin:16mm 18mm}
+@media print{
+  body{background:#fff;font-size:10pt;line-height:1.45}
+  .page{max-width:none;padding:0}
+  h1{font-size:20pt}
+  .sub{font-size:11pt;margin-top:2pt}
+  .links{margin-top:8pt;gap:2pt 16pt;font-size:9pt}
+  .print-btn{display:none}
+  a{color:inherit;text-decoration:none}
+  .url{display:inline;color:var(--grey)}
+  .links .url::before{content:' '}
+  section{grid-template-columns:30mm 1fr;gap:6mm;margin-top:14pt;break-inside:avoid}
+  h2{font-size:10pt;font-weight:600}
+  .body{max-width:none}
+  .entry+.entry{margin-top:6pt}
+  footer{margin-top:20pt;font-size:8pt;display:flex;justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -46,43 +68,57 @@ footer{margin-top:112px;font-size:14px;color:var(--faint)}
 <h1>Jongman Lee</h1>
 <p class="sub">Ph.D. in Architecture</p>
 <ul class="links">
-<li data-profile="scholar" hidden><a>Google Scholar</a></li>
-<li data-profile="linkedin" hidden><a>LinkedIn</a></li>
-<li data-profile="other" hidden><a></a></li>
-<li data-profile="email" hidden><a>Email</a></li>
+<li data-profile="scholar" hidden><a>Google Scholar</a><span class="url"></span></li>
+<li data-profile="linkedin" hidden><a>LinkedIn</a><span class="url"></span></li>
+<li data-profile="other" hidden><a></a><span class="url"></span></li>
+<li data-profile="email" hidden><a>Email</a><span class="url"></span></li>
+<li><button class="print-btn" type="button" onclick="window.print()">Print CV</button></li>
 </ul>
 </header>
 
 <main>
-<section id="background" aria-labelledby="background-heading">
-<h2 id="background-heading">Background</h2>
+<section aria-labelledby="education-heading">
+<h2 id="education-heading">Education</h2>
 <div class="body">
-<dl>
-<dt>Education</dt>
-<dd>Ph.D. in Architecture<!-- Add institution and year, e.g. ", University name, 20XX" --></dd>
-<dt>Experience</dt>
-<dd class="note">Being compiled.<!-- Add experience entries here. --></dd>
-</dl>
+<div class="entry">
+<h3>Ph.D. in Architecture</h3>
+<!-- <p class="meta">University name, 20XX</p> -->
+</div>
 </div>
 </section>
 
-<section id="publications" aria-labelledby="publications-heading">
-<h2 id="publications-heading">Publications</h2>
+<section aria-labelledby="experience-heading">
+<h2 id="experience-heading">Experience</h2>
 <div class="body">
-<p class="note">Selected papers will be listed here. The full record is on <a href="https://scholar.google.com/citations?user=6kWZvs4AAAAJ&amp;hl=en">Google Scholar</a>.</p>
-<!-- Entry format: <p>Authors. "Title." <i>Venue</i>, Year. <a href="...">PDF</a></p> -->
+<p class="note">Being compiled.</p>
+<!-- Entry format:
+<div class="entry"><h3>Position</h3><p class="meta">Organization, 20XX–20XX</p></div> -->
 </div>
 </section>
 
 <section id="projects" aria-labelledby="projects-heading">
 <h2 id="projects-heading">Projects</h2>
 <div class="body">
-<p class="note">Being compiled.</p>
+<div class="entry">
+<h3>KoBEM</h3>
+<!-- Add a one-line description and the project link:
+<p>What it is and what you did.</p>
+<p><a href="https://...">Open KoBEM</a><span class="url"> example.com/kobem</span></p> -->
+</div>
+</div>
+</section>
+
+<section id="publications" aria-labelledby="publications-heading">
+<h2 id="publications-heading">Publications</h2>
+<div class="body">
+<p class="note">The full list is on <a href="https://scholar.google.com/citations?user=6kWZvs4AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<!-- Entry format:
+<div class="entry"><h3>Paper title</h3><p class="meta">Authors. <i>Venue</i>, Year.</p></div> -->
 </div>
 </section>
 </main>
 
-<footer>Last updated October 2026</footer>
+<footer>Last updated December 2026<span class="url site">jongmanlee93.github.io/jongmanlee93</span></footer>
 </div>
 <script>
 // Profile links. Blank values are hidden.
@@ -93,19 +129,24 @@ const profileLinks = {
   other: '',
   otherLabel: 'GitHub'
 };
+// Shortened address shown next to each link on the printed CV.
+const shortUrl = url => (url.hostname.replace(/^www\./, '') + url.pathname).replace(/\/$/, '');
 document.querySelectorAll('[data-profile]').forEach(li => {
   const key = li.dataset.profile;
   const value = (profileLinks[key] || '').trim();
   const a = li.querySelector('a');
+  const printed = li.querySelector('.url');
   if (!value) return;
   if (key === 'email') {
     if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(value)) return;
     a.href = 'mailto:' + value;
+    printed.textContent = value;
   } else {
     try {
       const url = new URL(value);
       if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
       a.href = url.href;
+      printed.textContent = key === 'scholar' ? 'scholar.google.com/citations?user=' + url.searchParams.get('user') : shortUrl(url);
     } catch (_) { return; }
     if (key === 'other') a.textContent = profileLinks.otherLabel;
   }
