@@ -19,6 +19,8 @@ h1{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0
 .sub{margin:4px 0 0;color:var(--grey);font-size:19px}
 .links{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
 .links li[hidden]{display:none}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.photo{flex:none;width:132px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#eceeef}
 .print-btn{font:inherit;color:var(--link);background:none;border:1px solid rgba(43,76,126,.35);border-radius:4px;padding:1px 10px;cursor:pointer}
 .print-btn:hover{border-color:var(--link)}
 
@@ -38,6 +40,8 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 @media(max-width:600px){
   .page{padding:56px 20px 40px}
   h1{font-size:30px}
+  header{flex-direction:column-reverse;gap:20px}
+  .photo{width:104px}
   section{grid-template-columns:1fr;gap:8px;margin-top:48px}
   footer{margin-top:80px}
 }
@@ -48,6 +52,8 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
   body{background:#fff;font-size:10pt;line-height:1.45}
   .page{max-width:none;padding:0}
   h1{font-size:20pt}
+  header{gap:8mm}
+  .photo{width:26mm;border-radius:0}
   .sub{font-size:11pt;margin-top:2pt}
   .links{margin-top:8pt;gap:2pt 16pt;font-size:9pt}
   .print-btn{display:none}
@@ -65,6 +71,7 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 <body>
 <div class="page">
 <header>
+<div class="intro">
 <h1>Jongman Lee</h1>
 <p class="sub">Ph.D. in Architecture</p>
 <ul class="links">
@@ -74,6 +81,9 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 <li data-profile="email" hidden><a>Email</a><span class="url"></span></li>
 <li><button class="print-btn" type="button" onclick="window.print()">Print CV</button></li>
 </ul>
+</div>
+<!-- Profile photo: save it as photo.jpg next to this file (portrait, about 3:4). Hidden until the file exists. -->
+<img class="photo" src="photo.jpg" alt="Jongman Lee" onerror="this.remove()">
 </header>
 
 <main>
