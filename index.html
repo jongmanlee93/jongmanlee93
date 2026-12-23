@@ -131,7 +131,9 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 const profileLinks = {
   scholar: 'https://scholar.google.com/citations?user=6kWZvs4AAAAJ&hl=en',
   linkedin: 'https://www.linkedin.com/in/jongman-lee-956252390/',
-  email: '', // e.g. name@example.com (without mailto:)
+  // Email is stored in pieces and assembled in the browser, so the full address never
+  // appears in the page source for address-harvesting bots. Format: [name, domain parts...]
+  email: ['leejm2020', 'korea', 'ac', 'kr'],
   other: '',
   otherLabel: 'GitHub'
 };
@@ -139,14 +141,15 @@ const profileLinks = {
 const shortUrl = url => (url.hostname.replace(/^www\./, '') + url.pathname).replace(/\/$/, '');
 document.querySelectorAll('[data-profile]').forEach(li => {
   const key = li.dataset.profile;
-  const value = (profileLinks[key] || '').trim();
+  const raw = profileLinks[key] || '';
+  const value = (Array.isArray(raw) ? raw[0] + String.fromCharCode(64) + raw.slice(1).join('.') : raw).trim();
   const a = li.querySelector('a');
   const printed = li.querySelector('.url');
   if (!value) return;
   if (key === 'email') {
     if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(value)) return;
-    a.href = 'mailto:' + value;
-    printed.textContent = value;
+    a.href = 'mail' + 'to:' + value;
+    a.textContent = value;
   } else {
     try {
       const url = new URL(value);
