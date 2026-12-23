@@ -19,6 +19,7 @@ h1{font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0
 .sub{margin:4px 0 0;color:var(--grey);font-size:19px}
 .links{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
 .links li[hidden]{display:none}
+.summary{margin:28px 0 0;max-width:62ch}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
 .photo{flex:none;width:132px;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#eceeef}
 
@@ -54,6 +55,7 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
   .photo{width:26mm;border-radius:0}
   .sub{font-size:11pt;margin-top:2pt}
   .links{margin-top:8pt;gap:2pt 16pt;font-size:9pt}
+  .summary{margin-top:8pt;max-width:none}
   a{color:inherit;text-decoration:none}
   .url{display:inline;color:var(--grey)}
   .links .url::before{content:' '}
@@ -77,6 +79,7 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 <li data-profile="other" hidden><a></a><span class="url"></span></li>
 <li data-profile="email" hidden><a>Email</a><span class="url"></span></li>
 </ul>
+<p class="summary">My research focuses on building energy. I use building energy simulation to study how buildings and their HVAC systems consume energy, and develop control strategies that improve system performance and reduce energy use in buildings and their systems.</p>
 </div>
 <!-- Profile photo: save it as photo.jpg next to this file (portrait, about 3:4). Hidden until the file exists. -->
 <img class="photo" src="photo.jpg" alt="Jongman Lee" onerror="this.remove()">
