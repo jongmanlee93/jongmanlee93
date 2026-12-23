@@ -31,6 +31,9 @@ h2{font-size:17px;font-weight:500;margin:0}
 .entry h3{font-size:inherit;font-weight:400;margin:0}
 .meta{color:var(--grey)}
 .note{color:var(--grey)}
+.group:not(:has(.entry)){display:none}
+.group:has(.entry)~.group,.group:has(.entry)~.more{margin-top:24px}
+.group-title{font-size:inherit;font-weight:400;color:var(--grey);margin:0 0 8px}
 .url{display:none}
 
 footer{margin-top:104px;font-size:14px;color:var(--faint)}
@@ -62,6 +65,8 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
   h2{font-size:10pt;font-weight:600}
   .body{max-width:none}
   .entry+.entry{margin-top:6pt}
+  .group:has(.entry)~.group,.group:has(.entry)~.more{margin-top:8pt}
+  .group-title{margin-bottom:3pt}
   footer{margin-top:20pt;font-size:8pt;display:flex;justify-content:space-between}
 }
 </style>
@@ -119,9 +124,16 @@ footer{margin-top:104px;font-size:14px;color:var(--faint)}
 <section id="publications" aria-labelledby="publications-heading">
 <h2 id="publications-heading">Publications</h2>
 <div class="body">
-<p class="note">The full list is on <a href="https://scholar.google.com/citations?user=6kWZvs4AAAAJ&amp;hl=en">Google Scholar</a>.</p>
-<!-- Entry format:
-<div class="entry"><h3>Paper title</h3><p class="meta">Authors. <i>Venue</i>, Year.</p></div> -->
+<!-- Each group stays hidden until it has at least one entry. Newest first.
+Entry format (the title links to the DOI; the DOI is spelled out on the printed CV):
+<div class="entry"><h3><a href="https://doi.org/10.xxxx/xxxxx">Paper title</a></h3><p class="meta">Lee, J., Coauthor, A. <i>Journal or conference name</i>, Year.<span class="url"> doi:10.xxxx/xxxxx</span></p></div> -->
+<div class="group">
+<h3 class="group-title">Journal articles</h3>
+</div>
+<div class="group">
+<h3 class="group-title">Conference papers</h3>
+</div>
+<p class="more"><a href="https://scholar.google.com/citations?user=6kWZvs4AAAAJ&amp;hl=en">Full list on Google Scholar</a></p>
 </div>
 </section>
 </main>
