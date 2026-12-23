@@ -149,7 +149,7 @@ document.querySelectorAll('[data-profile]').forEach(li => {
   if (key === 'email') {
     if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(value)) return;
     a.href = 'mail' + 'to:' + value;
-    a.textContent = value;
+    printed.textContent = value; // spelled out only on the printed CV
   } else {
     try {
       const url = new URL(value);
